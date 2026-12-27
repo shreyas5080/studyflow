@@ -245,6 +245,19 @@ flowchart TD
    uvicorn app:app --reload
    ```
 
+### Backend tests
+
+From `backend/`, activate a Python 3.11 virtual environment and run:
+
+```bash
+python -m pip install -r requirements-test.txt
+pytest
+```
+
+The FastAPI tests use a separate temporary SQLite database for each test.
+Redis, email delivery and the AI client are mocked. No running server, local
+`.env` file, PostgreSQL instance or provider account is required.
+
 ### Frontend Setup
 
 1. Open a terminal in `FrontEnd`

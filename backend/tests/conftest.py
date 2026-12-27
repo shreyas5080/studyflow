@@ -49,7 +49,11 @@ def client(sessions, monkeypatch):
 
 @pytest.fixture
 def account():
-    return {"username": "student", "email": "student@example.com", "password": "example-only"}
+    return {
+        "username": "student",
+        "email": "student@example.com",
+        "password": "example-only",
+    }
 
 
 @pytest.fixture

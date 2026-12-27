@@ -1,0 +1,30 @@
+name: test-case
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: backend/requirements-test.txt
+
+      - name: Test case
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-test.txt
+          python -m pytest -vv
